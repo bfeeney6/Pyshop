@@ -1,0 +1,16 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+  {% for achievement in achievements %}
+    <div style="margin-top: 40px;">
+    <div class="row mb-2">
+      <div class="col-6 font-weight-bold">{{ achievement.title }}</div>
+      <div class="col-6">{{ achievement.description }}</div>
+    </div>
+  {% endfor %}
+</div>
+
+
+{% endblock %}

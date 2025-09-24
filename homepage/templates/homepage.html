@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap');
+
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0d47a1, #1976d2);
+    color: #222;
+  }
+
+  .homepage-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .profile-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    max-width: 360px;
+    width: 100%;
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .profile-card img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .profile-card img:hover {
+    transform: scale(1.05);
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    color: #0d47a1;
+  }
+
+  p.tagline {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 25px;
+  }
+
+  /* Optional: style for additional text */
+  .profile-info {
+    font-size: 1rem;
+    color: #333;
+  }
+
+</style>
+
+<div class="homepage-wrapper">
+  {% for homepage in homepages %}
+  <div class="profile-card">
+    <img src="{{ homepage.image.url }}" alt="Profile picture of Ben Feeney" />
+    <h1>Ben Feeney</h1>
+    <p class="tagline">Experienced CFO | Private Equity | Global Finance Leader</p>
+    <!-- Optional info if you want to display -->
+    <!-- <p class="profile-info">Age: {{ homepage.age }}</p> -->
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

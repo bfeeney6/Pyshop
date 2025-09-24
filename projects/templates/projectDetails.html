@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ project.name }}</h1>
+  <img src="{{ project.image_url }}" class="img-fluid" alt="Project Image" style="max-width: 400px;">
+  <p><strong>Duration:</strong> {{ project.duration }}</p>
+  <p>{{ project.description }}</p>
+  <a href="{% url 'home' %}" class="btn btn-secondary">Back to Projects</a>
+{% endblock %}
